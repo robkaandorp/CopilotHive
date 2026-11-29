@@ -1,9 +1,12 @@
 <Project>
   <PropertyGroup>
-    <TargetFramework>net10.0</TargetFramework>
+    <TargetFramework>net11.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <!-- net11.0 adds BL0012/BL0016 from Microsoft.AspNetCore.Components.Analyzers;
+         suppress only those new diagnostics (TreatWarningsAsErrors still promotes others). -->
+    <NoWarn>$(NoWarn);BL0012;BL0016</NoWarn>
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
     <VersionPrefix>0.43.0</VersionPrefix>
   </PropertyGroup>
