@@ -205,6 +205,10 @@ public class GoalReviewService
                     EnableSkills = false,
                     AutoLoadWorkspaceInstructions = false,
                     MaxContextTokens = maxContextTokens,
+                    // 0.24.0 changed compaction from a fixed ten-message tail to a 16,000-token
+                    // tail with a two-message floor. Keep CopilotHive's existing ten-message cutover.
+                    CompactionRetainRecent = 10,
+                    CompactionRetainTokens = 0,
                     SystemPrompt = BuildReviewerSystemPrompt(),
                 };
 

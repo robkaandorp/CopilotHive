@@ -100,6 +100,7 @@ internal sealed class GoalBrainActor : Actor<IGoalBrainMessage>
                 AutoLoadWorkspaceInstructions = baseOptions.AutoLoadWorkspaceInstructions,
                 CompactionThreshold = baseOptions.CompactionThreshold,
                 CompactionRetainRecent = baseOptions.CompactionRetainRecent,
+                CompactionRetainTokens = baseOptions.CompactionRetainTokens,
                 EnableAutoCompaction = baseOptions.EnableAutoCompaction,
                 OnCompacting = baseOptions.OnCompacting,
                 OnCompacted = baseOptions.OnCompacted,
