@@ -279,7 +279,7 @@ public sealed partial class ComposerRuntimeManagerTests : IAsyncLifetime
     private async Task SetStoredRoleAsync(ActingUserPrincipal principal, string role)
     {
         await using var db = _factory.CreateDbContext();
-        Assert.Equal(1, await db.Database.ExecuteSqlInterpolatedAsync(
+        Assert.Equal(1, await db.Database.ExecuteSqlAsync(
             $"UPDATE users SET role={role} WHERE id={principal.UserId}", CancellationToken.None));
     }
 

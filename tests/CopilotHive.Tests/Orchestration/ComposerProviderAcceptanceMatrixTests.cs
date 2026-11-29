@@ -660,7 +660,7 @@ public sealed partial class ComposerRuntimeManagerTests
     private async Task MatrixDisableViaSqlAsync(int userId)
     {
         await using var db = _factory.CreateDbContext();
-        Assert.Equal(1, await db.Database.ExecuteSqlInterpolatedAsync($"UPDATE users SET enabled=0 WHERE id={userId}", Ct));
+        Assert.Equal(1, await db.Database.ExecuteSqlAsync($"UPDATE users SET enabled=0 WHERE id={userId}", Ct));
     }
 
     [Fact]
