@@ -1061,8 +1061,9 @@ internal sealed class ComposerActor : Actor<IComposerMessage>
     }
 
     /// <summary>
-    /// Copies every property of <paramref name="original"/> into a fresh <see cref="AgentOptions"/>
-    /// with <c>OnCompacting</c>, <c>OnCompacted</c> and <c>OnUsage</c> overridden. <see cref="AgentOptions"/> is a
+    /// Copies every compaction/agent property used by the Composer from <paramref name="original"/>
+    /// into a fresh <see cref="AgentOptions"/> with <c>OnCompacting</c>, <c>OnCompacted</c> and
+    /// <c>OnUsage</c> overridden. <see cref="AgentOptions"/> is a
     /// sealed class (not a record), so this manual clone is the only way to get a callback-free
     /// copy. Manual compaction (full and partial) passes this clone to
     /// <see cref="ContextCompactor"/> so the agent service's wired callbacks — which are also the
@@ -1095,6 +1096,7 @@ internal sealed class ComposerActor : Actor<IComposerMessage>
         AutoLoadWorkspaceInstructions = original.AutoLoadWorkspaceInstructions,
         CompactionThreshold = original.CompactionThreshold,
         CompactionRetainRecent = original.CompactionRetainRecent,
+        CompactionRetainTokens = original.CompactionRetainTokens,
         EnableAutoCompaction = original.EnableAutoCompaction,
         OnCompacting = null,
         OnCompacted = null,

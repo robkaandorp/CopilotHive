@@ -378,6 +378,10 @@ internal sealed class BrainActor : Actor<IBrainMessage>
                 SystemPrompt = !string.IsNullOrWhiteSpace(_orchestratorInstructions) ? _orchestratorInstructions : _systemPrompt,
                 MaxContextTokens = _maxContextTokens,
                 EnableAutoCompaction = true,
+                // 0.24.0 changed compaction from a fixed ten-message tail to a 16,000-token
+                // tail with a two-message floor. Keep CopilotHive's existing ten-message cutover.
+                CompactionRetainRecent = 10,
+                CompactionRetainTokens = 0,
                 ReasoningEffort = _reasoningEffort,
                 Logger = _logger,
                 CompactionClient = compactionClient,
