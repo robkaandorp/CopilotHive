@@ -13,7 +13,7 @@ Run:
 command -v dotnet && dotnet --list-sdks
 ```
 
-If an SDK for channel 10.0 is listed, stop — the prerequisite is satisfied.
+If an SDK for channel 11.0 is listed, stop — the prerequisite is satisfied.
 
 Also check `"$HOME/.dotnet/dotnet" --list-sdks`: an SDK may exist on disk but not be on
 `PATH`, in which case only the environment step below is needed.
@@ -28,7 +28,7 @@ Download the installer to a file with retries, then run it with an explicit inst
 This way a failed download is reported instead of silently piping nothing into bash:
 
 ```bash
-curl -fsSL --retry 5 --retry-delay 2 -o /tmp/dotnet-install.sh https://dot.net/v1/dotnet-install.sh && bash /tmp/dotnet-install.sh --channel 10.0 --install-dir "$HOME/.dotnet"
+curl -fsSL --retry 5 --retry-delay 2 -o /tmp/dotnet-install.sh https://dot.net/v1/dotnet-install.sh && bash /tmp/dotnet-install.sh --channel 11.0 --install-dir "$HOME/.dotnet"
 ```
 
 Never use `curl | bash`.

@@ -48,7 +48,7 @@ Record:
 - **failed_tests**: the `failed` count
 
 `skipped` is reported alongside them. The run also prints a per-assembly line such as
-`... CopilotHive.Tests.dll (net10.0|x64) passed (4m 56s 611ms)`, or `failed with N error(s)`
+`... CopilotHive.Tests.dll (net11.0|x64) passed (4m 56s 611ms)`, or `failed with N error(s)`
 followed by `Exit code: <n>` when tests fail. Use the `Test run summary:` block for the counts —
 it is the MTP counterpart of VSTest's `Passed!  - Failed: 0, Passed: …` line.
 
