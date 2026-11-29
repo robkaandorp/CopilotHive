@@ -9,6 +9,7 @@ using CopilotHive.Workers;
 using Microsoft.Data.Sqlite;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.ChangeTracking;
+using Microsoft.EntityFrameworkCore.Diagnostics;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 
@@ -76,6 +77,20 @@ public sealed class CopilotHiveDbContext : DbContext
     public CopilotHiveDbContext(DbContextOptions<CopilotHiveDbContext> options)
         : base(options)
     {
+    }
+
+    /// <inheritdoc />
+    protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
+    {
+        base.OnConfiguring(optionsBuilder);
+
+        // EF Core 11 throws by default when MigrateAsync() finds no migrations in the assembly.
+        // CopilotHive deliberately has none: the schema is reconciled from the model by
+        // DatabaseMigration.EnsureSchemaUpToDate, and the startup MigrateAsync() call exists only
+        // to apply future migrations once any are added. Keep the pre-11 no-op behavior for that
+        // event so both startup and the migration tests continue to work until migrations exist.
+        optionsBuilder.ConfigureWarnings(
+            warnings => warnings.Log(RelationalEventId.MigrationsNotFound));
     }
 
     /// <summary>
