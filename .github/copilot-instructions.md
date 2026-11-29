@@ -11,7 +11,7 @@ with a single persistent session that carries context across all goals.
 
 ## Technology Stack
 
-- **Runtime:** .NET 10 (C# 14)
+- **Runtime:** .NET 11 (C# 15)
 - **Agent Engine:** `SharpCoder` (NuGet) — autonomous coding agent loop
 - **Docker:** `Docker.DotNet` — container lifecycle management
 - **Git:** CLI (`git`) — branch/merge operations via `Process.Start`

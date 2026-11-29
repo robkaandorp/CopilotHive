@@ -54,7 +54,7 @@ The **Brain** (`DistributedBrain`) plans iteration phases and crafts worker prom
 ### Prerequisites
 
 - [Docker](https://www.docker.com/) (latest stable)
-- [.NET 10 SDK](https://dotnet.microsoft.com/)
+- [.NET 11 SDK](https://dotnet.microsoft.com/)
 - Credentials depend on the selected provider and authentication mode. With **OAuth enabled**, the admin's stored OAuth token is provisioned to workers via gRPC (`GetWorkerConfig`), so workers need no local credentials; `GH_TOKEN` is not required on the orchestrator because the Composer defers connecting until the admin signs in. Without **OAuth** (open mode), GitHub-backed workers need an operator-provided `GH_TOKEN` or `GITHUB_TOKEN`; `GetWorkerConfig` provisions a token only from the stored admin OAuth record, not from the orchestrator's environment. Local Ollama needs no token (see the no-token example), while `ollama-cloud` needs `OLLAMA_API_KEY`, provisioned from the orchestrator environment via `GetWorkerConfig`; GitHub Copilot/Models use the GitHub token alias group. `GH_TOKEN` on the orchestrator is only a fallback for orchestrator-side clients (Composer/Brain), not a worker credential.
 - A **config repo** containing `hive-config.yaml` with model and worker configuration (see below)
 
